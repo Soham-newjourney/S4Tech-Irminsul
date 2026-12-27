@@ -1,6 +1,6 @@
 """Weather client, advisory engine (pure), and API with a mocked provider."""
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, tzinfo
 from typing import Any
 
 import httpx
@@ -128,6 +128,12 @@ def test_guidance_lookup() -> None:
 async def test_weather_api_caches_and_serves_stale(
     make_user: UserFactory, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    class ForecastClock(datetime):
+        @classmethod
+        def now(cls, tz: tzinfo | None = None) -> datetime:
+            return NOW.replace(tzinfo=service.IST).astimezone(tz)
+
+    monkeypatch.setattr(service, "datetime", ForecastClock)
     calls = {"n": 0}
     healthy = {"ok": True}
 

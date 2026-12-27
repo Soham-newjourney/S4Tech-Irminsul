@@ -12,11 +12,22 @@
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components.css">
   <title>Irminsul</title>
+  <link rel="stylesheet" href="/css/polished.css?v=4">
 </head>
 <body>
   <header id="app-header"></header>
   <main id="app-main" class="container narrow stack">
+    <h1 data-i18n="verify.title"></h1>
     <div id="root" class="stack"></div>
+    <form id="verify-form" class="card stack" action="/verify.html" method="get">
+      <div class="field">
+        <label for="verify-code" data-i18n="verify.code_label"></label>
+        <input class="input" id="verify-code" name="t" type="text" required
+          maxlength="2048" autocapitalize="none" spellcheck="false" aria-describedby="verify-hint">
+        <p class="hint" id="verify-hint" data-i18n="verify.code_hint"></p>
+      </div>
+      <button class="btn btn--primary" type="submit" data-i18n="landing.verify"></button>
+    </form>
   </main>
   <script type="module" src="/js/pages/verify.js"></script>
 </body>

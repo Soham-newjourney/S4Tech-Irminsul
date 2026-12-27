@@ -6,7 +6,7 @@ from urllib.request import Request, urlopen
 
 
 class PredictionClient:
-    def __init__(self, base_url="http://127.0.0.1:8001", timeout=10):
+    def __init__(self, base_url: str = "http://127.0.0.1:8001", timeout: float = 10):
         url = urlsplit(base_url)
         if url.scheme not in {"http", "https"} or not url.hostname or url.query or url.fragment:
             raise ValueError("Provide an HTTP or HTTPS service URL without a query or fragment")

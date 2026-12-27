@@ -54,7 +54,7 @@ ignore = ["B008"]  # FastAPI Depends() in defaults
 
 [tool.pyright]
 include = ["backend", "scripts"]
-exclude = ["tools", ".venv", "ai/models", "data/raw"]
+exclude = ["tools", ".venv", "ai/models", "data/raw", "scripts/data", "scripts/model"]
 pythonVersion = "3.12"
 venvPath = "."
 venv = ".venv"

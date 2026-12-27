@@ -1,0 +1,79 @@
+/* Styles for the ratings, invoice and reports pages. Uses only the shared tokens. */
+
+.trust-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+.trust-stat {
+  padding: 14px;
+}
+
+.trust-stat b {
+  display: block;
+  font-size: 1.5rem;
+}
+
+.trust-stars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.trust-stars label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.invoice {
+  background: #fff;
+  color: #111;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.invoice table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.invoice th,
+.invoice td {
+  text-align: start;
+  padding: 8px 6px;
+  border-bottom: 1px solid #ddd;
+}
+
+.invoice .invoice__total {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.invoice__parties {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  margin-block: 16px;
+}
+
+@media print {
+  #app-header,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .invoice {
+    box-shadow: none;
+    padding: 0;
+  }
+}

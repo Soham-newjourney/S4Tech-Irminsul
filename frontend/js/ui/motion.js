@@ -39,26 +39,3 @@ export function tilt(nodes, max = 7) {
     });
   }
 }
-
-export function countUp(nodes) {
-  for (const node of nodes) {
-    const target = Number(node.dataset.count);
-    if (!Number.isFinite(target) || still()) {
-      node.textContent = String(target);
-      continue;
-    }
-    node.textContent = "0";
-    const io = new IntersectionObserver(([en]) => {
-      if (!en.isIntersecting) return;
-      io.disconnect();
-      const t0 = performance.now();
-      const step = (now) => {
-        const k = Math.min(1, (now - t0) / 1100);
-        node.textContent = String(Math.round(target * (1 - Math.pow(1 - k, 3))));
-        if (k < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    });
-    io.observe(node);
-  }
-}

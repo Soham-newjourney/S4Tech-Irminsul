@@ -32,6 +32,7 @@ const NAV = {
   ],
   admin: [
     { href: "/admin/", key: "nav.approvals" },
+    { href: "/admin/reports.html", key: "trust.reports_title" },
     { href: "/emergency.html", key: "nav.emergencies" },
   ],
 };

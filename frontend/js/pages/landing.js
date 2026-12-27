@@ -1,7 +1,7 @@
 import { HOME } from "../auth.js";
 import { currentLang, setLang, t } from "../i18n.js";
 import { chain3d } from "../ui/chain3d.js";
-import { countUp, reveal, tilt } from "../ui/motion.js";
+import { reveal, tilt } from "../ui/motion.js";
 import { fern, icon, meadow } from "../ui/nature.js";
 import { mountShell } from "../ui/shell.js";
 import { tree3d } from "../ui/tree3d.js";
@@ -58,27 +58,17 @@ const STORIES = [
   { n: 3, href: "/emergency.html" },
 ];
 let at = 0;
-let timer = 0;
 
 function show(i) {
   at = (i + STORIES.length) % STORIES.length;
   const s = STORIES[at];
-  $("slide").classList.add("out");
-  setTimeout(() => {
-    for (const [id, part] of [["s-a", "a"], ["s-em", "em"], ["s-d", "d"], ["s-l", "link"]]) {
-      $(id).dataset.i18n = `landing.s${s.n}_${part}`;
-      $(id).textContent = t($(id).dataset.i18n);
-    }
-    $("s-link").href = s.href;
-    $("count").textContent = `0${at + 1} / 0${STORIES.length}`;
-    $("slide").classList.remove("out");
-  }, 260);
-  const bar = $("bar");
-  bar.classList.remove("run");
-  void bar.offsetWidth;
-  bar.classList.add("run");
-  clearTimeout(timer);
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setTimeout(() => show(at + 1), 7000);
+  for (const [id, part] of [["s-a", "a"], ["s-em", "em"], ["s-d", "d"], ["s-l", "link"]]) {
+    const node = $(id);
+    node.dataset.i18n = `landing.s${s.n}_${part}`;
+    node.textContent = t(node.dataset.i18n);
+  }
+  $("s-link").href = s.href;
+  $("count").textContent = `${at + 1} / ${STORIES.length}`;
 }
 
 $("prev").addEventListener("click", () => show(at - 1));
@@ -100,5 +90,4 @@ document.documentElement.addEventListener("langchange", markLang);
 markLang();
 
 reveal();
-tilt(document.querySelectorAll(".reason, .stat"));
-countUp(document.querySelectorAll("[data-count]"));
+tilt(document.querySelectorAll(".reason"));

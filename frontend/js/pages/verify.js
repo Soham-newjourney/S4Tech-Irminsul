@@ -9,19 +9,31 @@ import { batchStatusBadge, chainStatus, timeline } from "./chain-ui.js";
 await mountShell({ public: true });
 const root = document.getElementById("root");
 const token = new URLSearchParams(location.search).get("t");
+const form = document.getElementById("verify-form");
+const input = document.getElementById("verify-code");
 
-async function load() {
-  if (!token) {
-    root.replaceChildren(el("h1", { text: t("verify.title") }), errorState(t("verify.no_code")));
+input.addEventListener("input", () => input.setCustomValidity(""));
+form.addEventListener("submit", (event) => {
+  const value = input.value.trim();
+  const link = URL.canParse(value) ? new URL(value) : null;
+  const code = link ? link.searchParams.get("t") : value;
+  if (!code || !/^[A-Za-z0-9_-]{24}$/.test(code)) {
+    event.preventDefault();
+    input.setCustomValidity(t("verify.code_invalid"));
+    input.reportValidity();
     return;
   }
+  input.value = code;
+});
+
+async function load() {
+  if (!token) return;
   root.replaceChildren(loadingState(t("common.loading")));
   try {
     const b = (await api(`/qr/${encodeURIComponent(token)}`)).data;
     const [year, month] = b.harvest_month.split("-");
     const harvest = new Intl.DateTimeFormat(document.documentElement.lang || "en", { month: "long", year: "numeric" }).format(new Date(Number(year), Number(month) - 1, 1));
     root.replaceChildren(
-      el("h1", { text: t("verify.title") }),
       chainStatus(b.chain),
       b.is_demo ? el("div", { class: "alert alert--info", text: t("verify.demo") }) : null,
       el(
@@ -46,7 +58,7 @@ async function load() {
       el("p", { class: "hint", text: t("verify.privacy") }),
     );
   } catch (err) {
-    root.replaceChildren(el("h1", { text: t("verify.title") }), errorState(err.status === 404 ? t("verify.unknown") : errorMessage(err), load, t("common.retry")));
+    root.replaceChildren(errorState(err.status === 404 ? t("verify.unknown") : errorMessage(err), load, t("common.retry")));
   }
 }
 

@@ -1,0 +1,492 @@
+/* Irminsul visual refresh — editorial botanical / premium AgriTech */
+:root {
+  color-scheme: light;
+  --c-bg: #f5f5ef;
+  --c-bg-2: #e9eee7;
+  --c-surface: #fffefa;
+  --c-surface-solid: #fffefa;
+  --c-surface-2: #edf1e9;
+  --c-text: #24352c;
+  --c-text-muted: #66766b;
+  --c-text-dim: #87948a;
+  --c-border: #dce4da;
+  --c-border-strong: #b8c8b8;
+  --c-primary: #315f49;
+  --c-primary-hover: #3f765a;
+  --c-primary-deep: #244b39;
+  --c-on-primary: #fffdf7;
+  --c-focus: #759b79;
+  --c-glow: rgb(69 112 78 / 18%);
+  --c-jade: #4d9274;
+  --c-ok: #347451;
+  --c-ok-bg: #e7f2e9;
+  --c-warn: #956b27;
+  --c-warn-bg: #f7f0df;
+  --c-danger: #a34c42;
+  --c-danger-bg: #f8eae6;
+  --c-info: #426d8c;
+  --c-info-bg: #e9f0f5;
+  --shadow: 0 12px 34px rgb(38 59 44 / 7%);
+  --radius: 18px;
+  --radius-sm: 11px;
+  --maxw: 1160px;
+}
+
+html { background: var(--c-bg); }
+body:not(.scene) {
+  background:
+    radial-gradient(42rem 28rem at 100% 0%, rgb(123 153 112 / 9%), transparent 70%),
+    linear-gradient(180deg, #f8f8f2 0%, #f1f4ed 100%);
+  color: var(--c-text);
+}
+.container { max-width: 1200px; padding: 42px 28px 72px; }
+#app-main { animation: rise .5s var(--ease) both; }
+h1, h2, h3 { color: var(--c-text); }
+h1, .title, .display { font-family: var(--font-serif); letter-spacing: -.025em; }
+h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 500; line-height: 1.03; }
+h2 { font-family: var(--font-serif); font-size: clamp(1.6rem, 3vw, 2.35rem); font-weight: 500; }
+h3 { font-weight: 600; }
+em { color: var(--c-primary); }
+.muted, .hint { color: var(--c-text-muted); }
+
+.app-header {
+  background: rgb(250 250 245 / 92%);
+  border-bottom: 1px solid #e1e7dd;
+  box-shadow: 0 4px 22px rgb(38 59 44 / 4%);
+  backdrop-filter: blur(18px) saturate(1.15);
+}
+.app-header__inner { max-width: 1440px; min-height: 72px; padding: 10px 30px; gap: 18px; }
+.brand { color: #284936; font-size: 11px; letter-spacing: .42em; font-weight: 700; }
+.brand .i { color: #64865c; filter: none; }
+.nav { gap: 5px; }
+.nav a { color: #66766b; min-height: 40px; padding: 0 15px; font-size: 13px; border-radius: 999px; }
+.nav a:hover { color: #244b39; background: #edf2e9; }
+.nav a[aria-current="page"] { color: #244b39; background: #e7eee3; box-shadow: inset 0 0 0 1px #d3dfd0; font-weight: 600; }
+.header-tools { gap: 10px; }
+.conn { color: #55705d; }
+.conn::before { background: #6da77a; box-shadow: 0 0 0 4px rgb(109 167 122 / 13%); }
+
+.btn { border-color: #d8e1d6; background: #fffefa; color: #31513e; box-shadow: 0 2px 7px rgb(38 59 44 / 4%); }
+.btn:hover { background: #f0f4ec; border-color: #b8cbb8; }
+.btn--primary { background: #315f49; color: #fffdf7; border-color: #315f49; box-shadow: 0 7px 18px rgb(49 95 73 / 17%); }
+.btn--primary:hover { background: #3e7458; color: #fff; }
+.btn--ghost { background: transparent; box-shadow: none; }
+.input, .select { background: #fffefa; color: #263a2e; border-color: #d7e1d6; }
+.input::placeholder { color: #9aa79b; }
+.input:hover, .select:hover { border-color: #9db49e; }
+.input:focus, .select:focus { background: #fff; border-color: #6f9674; box-shadow: 0 0 0 4px rgb(91 133 96 / 12%); }
+.select option { background: #fffefa; color: #263a2e; }
+.choice { background: #fffefa; border-color: #dce5da; }
+.choice:has(input:checked) { background: #edf4eb; border-color: #8eae8e; box-shadow: 0 5px 18px rgb(56 100 65 / 7%); }
+.choice input { accent-color: #315f49; }
+.card, .glass { background: #fffefa; border: 1px solid #e0e7dd; border-radius: 18px; box-shadow: 0 10px 30px rgb(38 59 44 / 6%); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.item-list > .card:hover, a.card:hover { border-color: #b9cbb8; transform: translateY(-3px); box-shadow: 0 16px 34px rgb(38 59 44 / 9%); }
+.badge { background: #edf2e9; border-color: #dce5da; color: #49634e; }
+.badge[data-status="active"], .badge[data-tone="ok"] { background: #e7f2e9; color: #347451; border-color: #cfe4d2; }
+.badge[data-status="pending"], .badge[data-tone="warn"] { background: #f7f0df; color: #956b27; border-color: #eadfbd; }
+.badge[data-status="rejected"], .badge[data-tone="danger"] { background: #f8eae6; color: #a34c42; border-color: #efd2ca; }
+.badge[data-tone="info"] { background: #e9f0f5; color: #426d8c; border-color: #d4e2eb; }
+.alert { backdrop-filter: none; }
+.alert--error { background: #f8eae6; color: #93463d; }
+.alert--info { background: #e9f0f5; color: #426d8c; }
+.alert--ok { background: #e7f2e9; color: #347451; }
+.alert--warn { background: #f7f0df; color: #956b27; }
+.tabs { background: #edf2e9; border-color: #dce5da; }
+.tabs button { color: #66766b; }
+.tabs button:hover { color: #294a36; }
+.tabs button[aria-selected="true"] { color: #fffefa; background: #315f49; }
+.state { color: #718075; }
+.spinner { border-color: #dce5da; border-top-color: #315f49; box-shadow: none; }
+.dl dt { color: #718075; }
+
+/* Give dynamically rendered page roots a consistent editorial rhythm. */
+#root { gap: 22px; }
+#root > h1, #welcome { margin-bottom: 4px; }
+#root > .row:first-child { justify-content: space-between; }
+#root > .card { padding: clamp(20px, 3vw, 30px); }
+#root .item-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; }
+#root .item-list > .card { min-width: 0; }
+#root table { border-collapse: separate; border-spacing: 0; width: 100%; overflow: hidden; border: 1px solid #e0e7dd; border-radius: 14px; background: #fffefa; }
+#root th { background: #edf2e9; color: #48614e; font-weight: 600; }
+#root th, #root td { padding: 13px 15px; border-bottom: 1px solid #e8ede5; text-align: left; }
+#root tr:last-child td { border-bottom: 0; }
+
+/* Landing page keeps its immersive scene, while its lower sections use the new palette. */
+.scene .app-header { background: linear-gradient(rgb(12 25 17 / 76%), transparent); }
+.scene .brand, .scene .nav a { color: #f5f5ed; }
+.scene .nav a[aria-current="page"] { background: rgb(255 255 255 / 12%); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 18%); }
+.scene .header-tools .btn { color: #f5f5ed; background: rgb(255 255 255 / 9%); border-color: rgb(255 255 255 / 20%); }
+.scene .features, .scene .ferns, .scene .story, .scene .cta, .scene .site-foot { color: #2c4032; }
+.scene .features, .scene .cta { background: #f5f5ef; }
+.scene .ferns { background: #edf2e9; }
+.scene .story { background: #e5ece4; }
+.scene .site-foot { background: #263f31; color: #edf2e9; }
+.scene .site-foot h4, .scene .site-foot a, .scene .site-foot .brand { color: #edf2e9; }
+.scene .glass { background: rgb(255 255 250 / 86%); border-color: #dce5da; box-shadow: 0 12px 30px rgb(38 59 44 / 7%); }
+.scene .quiet-link { color: #526858; border-color: #bdcdbd; }
+.scene .round { color: #315f49; background: #fffefa; border-color: #cddbcc; }
+.scene .lede { color: #dce6dc; }
+
+@media (max-width: 859px) {
+  .container { padding: 28px 18px 52px; }
+  .app-header__inner { padding: 8px 16px; gap: 8px; }
+  .brand { letter-spacing: .28em; }
+  .nav { order: 3; width: 100%; padding-bottom: 3px; }
+  .nav a { padding: 0 12px; }
+  .header-tools { margin-left: 0; }
+  #root .item-list { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .item-list > .card, a.card { transition: none; }
+}
+
+/* Forms, expandable panels, maps and feedback surfaces */
+details.panel { background: #fffefa; border-color: #dce5da; box-shadow: 0 8px 24px rgb(38 59 44 / 5%); backdrop-filter: none; }
+details.panel[open] { border-color: #b8cbb8; }
+details.panel > summary { color: #31513e; font-weight: 600; padding: 4px 22px; }
+details.panel > summary::marker { color: #64865c; }
+details.panel > .panel__body { padding: 4px 22px 24px; }
+.form-grid { gap: 16px; }
+.field label, .field legend { color: #536c59; font-weight: 600; font-size: 12px; letter-spacing: .025em; }
+.map { border-color: #dce5da; box-shadow: 0 8px 24px rgb(38 59 44 / 6%); }
+.map .leaflet-tile-pane { filter: none; }
+.map .leaflet-control-attribution { background: rgb(255 254 250 / 88%); color: #718075; }
+.toast { background: #294a36; color: #fffefa; box-shadow: 0 16px 36px rgb(32 55 39 / 22%); }
+.item__head strong { color: #294a36; font-size: 1.08rem; }
+.item__head .muted { font-size: 13px; }
+#root .state { border: 1px dashed #cbd9c9; border-radius: 16px; background: rgb(255 254 250 / 65%); padding: 34px 20px; }
+
+
+/* Refinement pass: remove pale edge bleed, strengthen botanical greens,
+   and bring subtle nature detail into authenticated application pages. */
+:root {
+  --c-primary: #4b8b60;
+  --c-primary-hover: #5b9d70;
+  --c-primary-deep: #28583b;
+  --c-on-primary: #fffef8;
+  --c-focus: #79ad7d;
+  --c-glow: rgb(83 151 96 / 24%);
+  --c-jade: #65ad83;
+  --c-ok: #347a50;
+  --c-surface: #f0f4eb;
+  --c-surface-solid: #f0f4eb;
+  --c-surface-2: #e7eee3;
+  --c-border: #d2dfd0;
+  --c-border-strong: #a9c3a9;
+  --shadow: 0 12px 32px rgb(35 70 44 / 8%);
+}
+
+/* Authenticated pages: warm botanical atmosphere instead of a flat blank canvas. */
+body:not(.scene) {
+  isolation: isolate;
+  position: relative;
+  background-color: #f2f4ec;
+  background-image:
+    radial-gradient(38rem 30rem at 100% 2%, rgb(104 157 105 / 16%), transparent 72%),
+    radial-gradient(34rem 26rem at -8% 78%, rgb(141 170 117 / 13%), transparent 72%),
+    radial-gradient(26rem 22rem at 88% 92%, rgb(74 135 91 / 8%), transparent 72%),
+    linear-gradient(145deg, #f7f7f0 0%, #eff3e9 52%, #f4f5ed 100%);
+  background-attachment: fixed;
+}
+body:not(.scene)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .32;
+  background-image:
+    radial-gradient(ellipse at 12% 18%, transparent 0 42px, rgb(91 135 88 / 12%) 43px 44px, transparent 45px),
+    radial-gradient(ellipse at 88% 34%, transparent 0 58px, rgb(91 135 88 / 10%) 59px 60px, transparent 61px),
+    radial-gradient(ellipse at 74% 86%, transparent 0 76px, rgb(91 135 88 / 9%) 77px 78px, transparent 79px);
+  background-size: 460px 420px, 620px 560px, 720px 640px;
+  background-position: left top, right 8% top 12%, right bottom;
+}
+body:not(.scene)::after {
+  content: "";
+  position: fixed;
+  width: 340px;
+  height: 340px;
+  right: -170px;
+  top: 22%;
+  z-index: -1;
+  pointer-events: none;
+  border: 1px solid rgb(75 139 96 / 10%);
+  border-radius: 48% 52% 62% 38%;
+  transform: rotate(32deg);
+  box-shadow:
+    0 0 0 24px rgb(75 139 96 / 2%),
+    0 0 0 52px rgb(75 139 96 / 2%),
+    0 0 0 80px rgb(75 139 96 / 1.5%);
+}
+
+/* Softer, slightly sage-tinted surfaces: no glaring white slabs. */
+.card,
+.glass,
+#root table,
+#root .state,
+details.panel,
+.choice,
+.input,
+.select {
+  background-color: #f0f4eb;
+}
+.card,
+.glass,
+details.panel {
+  border-color: #d5e1d2;
+  box-shadow: 0 12px 30px rgb(38 75 46 / 7%);
+}
+#root table { background: #f0f4eb; }
+#root th { background: #e3ecdf; color: #315f42; }
+#root th, #root td { border-bottom-color: #dce6d8; }
+#root .state { background: rgb(232 240 226 / 88%); }
+.badge { color: #376847; background: #e3eddf; border-color: #cbdcc8; }
+.btn--primary {
+  background: linear-gradient(135deg, #4b8b60, #356f4b);
+  border-color: #3c7951;
+  box-shadow: 0 8px 20px rgb(55 119 76 / 20%);
+}
+.btn--primary:hover { background: linear-gradient(135deg, #5b9d70, #43845a); }
+
+/* Landing-page glass panels should feel like soft sage paper, not pure white. */
+.scene .glass {
+  background: rgb(224 234 218 / 94%);
+  border-color: rgb(181 202 176 / 78%);
+  box-shadow: 0 14px 34px rgb(10 30 17 / 12%);
+}
+.scene .chain-card figcaption { color: #536b57; }
+.scene .reason {
+  background: rgb(224 234 218 / 94%);
+  color: #294c35;
+}
+.scene .reason p { color: #5d735f; }
+
+/* The story/meadow panel had cream-colored edge fades over its dark artwork.
+   Keep the artwork bounded by dark green fades so no white bands bleed through. */
+.scene .story {
+  background: #10251a;
+  color: #edf3e9;
+}
+.scene .story::after {
+  background:
+    linear-gradient(90deg, #10251a 0%, rgb(16 37 26 / 82%) 28%, rgb(16 37 26 / 20%) 64%, transparent 100%),
+    linear-gradient(180deg, #10251a 0%, rgb(16 37 26 / 12%) 18%, rgb(16 37 26 / 8%) 82%, #10251a 100%);
+}
+.scene .story .eyebrow,
+.scene .story .slide p,
+.scene .story .count { color: #c1d2c0; }
+.scene .story .title,
+.scene .story .title em { color: #edf4e9; }
+.scene .story .more { color: #a9d4a8; border-color: rgb(169 212 168 / 45%); }
+.scene .story .round {
+  color: #315f49;
+  background: #e5eddf;
+  border-color: #c7d9c3;
+}
+
+/* Brighter green accents remain readable in both light and dark sections. */
+em,
+.feat__ico,
+.more:hover,
+.brand .i { color: #4b8b60; }
+.scene .display em { color: #a8d58e; text-shadow: 0 0 34px rgb(143 199 119 / 28%); }
+.scene .feat__ico { color: #4b8b60; }
+.scene .ferns .c3d__face .i { color: #4f9365; }
+
+@media (max-width: 700px) {
+  body:not(.scene)::after { width: 220px; height: 220px; right: -150px; top: 30%; }
+  body:not(.scene)::before { opacity: .22; }
+}
+
+
+
+.landing .hero {
+  min-height: clamp(620px, 86svh, 820px);
+  background: #0a130d;
+}
+
+.scene .hero::after {
+  background:
+    linear-gradient(90deg, rgb(5 12 8 / 94%) 0%, rgb(5 12 8 / 58%) 34%, transparent 66%),
+    linear-gradient(180deg, transparent 70%, #0a130d 100%);
+}
+
+.scene .ferns::before {
+  background:
+    radial-gradient(70rem 40rem at 30% 25%, rgb(5 12 8 / 60%), transparent 72%),
+    linear-gradient(180deg, #0a130d 0%, rgb(10 19 13 / 82%) 7%, transparent 22%, transparent 82%, #0a130d 100%);
+}
+
+.scene .features {
+  position: relative;
+  z-index: 2;
+  background: #f5f5ef;
+}
+.scene .ferns {
+  position: relative;
+  isolation: isolate;
+  background-color: #0a130d;
+}
+
+.scene .hero .display,
+.scene .hero .display span,
+.scene .hero .display em,
+.scene .ferns .title,
+.scene .ferns .title span,
+.scene .ferns .title em,
+.scene .story .title,
+.scene .story .title span,
+.scene .story .title em,
+.scene .cta .title,
+.scene .cta .title span,
+.scene .cta .title em {
+  color: #f7f8f1;
+  text-shadow: 0 2px 24px rgb(0 0 0 / 22%);
+}
+.scene .hero .display em,
+.scene .ferns .title em,
+.scene .story .title em,
+.scene .cta .title em {
+  font-style: italic;
+  color: #f7f8f1;
+}
+
+.scene .ferns .intro p,
+.scene .ferns .eyebrow,
+.scene .story .eyebrow {
+  color: #d3dfd0;
+}
+
+.scene .ferns .glass,
+.scene .ferns .reason {
+  background: #eaf0e4;
+  color: #263b2d;
+  border-color: #d4e0d0;
+}
+.scene .ferns .reason p,
+.scene .ferns .chain-card figcaption {
+  color: #596e5d;
+}
+.scene .ferns .reason h3 {
+  color: #263b2d;
+}
+.scene .features + .ferns::before {
+  top: 0;
+}
+
+
+
+.scene .cta .title,
+.scene .cta .title span,
+.scene .cta .title em {
+  color: #315f49 !important;
+  text-shadow: none !important;
+}
+
+.landing .hero .display em {
+  color: #c9e2a8;
+}
+
+.landing .hero .eyebrow {
+  color: #c5d7c2;
+}
+
+.landing .hero .lede {
+  max-width: 42ch;
+  color: #e1ebdf;
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+}
+
+.landing .hero__cta {
+  gap: 14px 20px;
+}
+
+.landing .hero__cta .pill {
+  background: #d7e8bc;
+  border-color: #d7e8bc;
+  color: #182b20;
+  font-weight: 700;
+}
+
+.landing .hero__cta .pill:hover {
+  background: #e8f2d5;
+  border-color: #e8f2d5;
+}
+
+.landing .hero__cta .quiet-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 4px;
+  color: #f4f8eb;
+  border-color: rgb(244 248 235 / 48%);
+}
+
+.landing .hero :focus-visible {
+  outline: 2px solid #d7e8bc;
+  outline-offset: 5px;
+}
+
+.landing .scroll-cue {
+  color: #e1ebdf;
+}
+
+.landing .features__grid {
+  gap: 18px;
+  padding-block: 32px;
+}
+
+.landing .feat {
+  padding: 24px;
+  border: 1px solid #dce4d8;
+  border-radius: 18px;
+  background: #fcfdf8;
+  color: #263b2d;
+  text-align: start;
+}
+
+.landing .feat::before {
+  display: none;
+}
+
+.landing .feat__ico {
+  width: 42px;
+  height: 42px;
+  margin: 0 0 14px;
+  border-radius: 12px;
+  background: #e7efe0;
+  color: #315f49;
+  animation: none;
+}
+
+.landing .feat p {
+  max-width: none;
+  margin: 0;
+  color: #4e6355;
+}
+
+@media (max-width: 640px) {
+  .landing .hero::after {
+    background: linear-gradient(180deg, rgb(5 12 8 / 34%), rgb(5 12 8 / 84%) 46%, #0a130d 94%);
+  }
+
+  .landing .hero__copy {
+    padding-top: 136px;
+    padding-bottom: 108px;
+  }
+
+  .landing .hero .display {
+    font-size: clamp(2.7rem, 10vw, 4.5rem);
+    overflow-wrap: anywhere;
+  }
+
+  .landing .features__grid {
+    gap: 12px;
+    padding-block: 20px;
+  }
+
+  .landing .feat {
+    padding: 18px;
+  }
+}
