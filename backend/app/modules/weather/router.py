@@ -8,6 +8,7 @@ from backend.app.core.errors import AppError
 from backend.app.core.geo import GeoPoint
 from backend.app.core.schemas import Envelope, parse_object_id
 from backend.app.db.client import Doc
+from backend.app.integrations import open_meteo
 from backend.app.modules.weather import service
 from backend.app.modules.weather.schemas import AdvisoryOut, GuidanceOut, WeatherOut
 
@@ -65,7 +66,7 @@ async def advisories(
             "fetched_at": data["fetched_at"],
             "cached": cached,
             "stale": stale,
-            "source": "open-meteo",
+            "source": data.get("source", open_meteo.SOURCE),
             "rules": "data/advisory_rules.json",
             "review_status": "not expert-reviewed",
         },

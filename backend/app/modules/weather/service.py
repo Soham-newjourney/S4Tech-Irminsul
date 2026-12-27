@@ -12,7 +12,7 @@ from backend.app.config import REPO_ROOT, get_settings
 from backend.app.core.errors import AppError
 from backend.app.core.geo import GeoPoint
 from backend.app.db.client import Doc
-from backend.app.integrations import open_meteo
+from backend.app.integrations import met_norway, open_meteo
 from backend.app.modules.weather import engine
 from backend.app.modules.weather.schemas import (
     AdvisoryOut,
@@ -39,22 +39,34 @@ async def get_forecast(
     key = _cell(point)
     now = datetime.now(UTC)
     cached = await db.weather_cache.find_one({"key": key})
-    if cached and cached["fetched_at"] > now - CACHE_TTL:
+    if cached and (cached.get("refresh_at") or cached["fetched_at"] + CACHE_TTL) > now:
         return cached["data"], True, False
+    timeout = min(get_settings().http_timeout_s, 8)
     try:
-        data = await open_meteo.fetch_forecast(
-            point.lat, point.lng, timeout_s=get_settings().http_timeout_s
-        )
-    except open_meteo.WeatherUnavailable:
-        log.warning("Open-Meteo unavailable for %s", key)
+        data = await open_meteo.fetch_forecast(point.lat, point.lng, timeout_s=timeout)
+    except open_meteo.WeatherUnavailable as error:
+        log.warning("Open-Meteo unavailable for %s: %s", key, error)
         if cached:
             return cached["data"], True, True
-        raise AppError(
-            503, "weather_unavailable", "Weather data is unavailable right now"
-        ) from None
+        try:
+            data = await met_norway.fetch_forecast(point.lat, point.lng, timeout_s=timeout)
+        except open_meteo.WeatherUnavailable as fallback_error:
+            log.warning("MET Norway unavailable for %s: %s", key, fallback_error)
+            raise AppError(
+                503, "weather_unavailable", "Weather data is unavailable right now"
+            ) from None
+    refresh = data.get("refresh_at")
     await db.weather_cache.update_one(
         {"key": key},
-        {"$set": {"key": key, "data": data, "fetched_at": now, "source": open_meteo.SOURCE}},
+        {
+            "$set": {
+                "key": key,
+                "data": data,
+                "fetched_at": now,
+                "source": data.get("source", open_meteo.SOURCE),
+                "refresh_at": datetime.fromisoformat(refresh) if refresh else None,
+            }
+        },
         upsert=True,
     )
     return data, False, False
@@ -86,8 +98,8 @@ def weather_out(point: GeoPoint, data: dict[str, Any], cached: bool, stale: bool
             for i, t in enumerate(d["time"])
         ],
         next_hours=hours,
-        source=open_meteo.SOURCE,
-        attribution=open_meteo.ATTRIBUTION,
+        source=data.get("source", open_meteo.SOURCE),
+        attribution=data.get("attribution", open_meteo.ATTRIBUTION),
         fetched_at=datetime.fromisoformat(data["fetched_at"]),
         cached=cached,
         stale=stale,

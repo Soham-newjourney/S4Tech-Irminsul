@@ -32,12 +32,14 @@ async def _mark(db: AsyncDatabase[Doc], collection: str, ids: list) -> None:
     await db[collection].update_many({"_id": {"$in": ids}}, {"$set": {"is_demo": True}})
 
 
-async def seed(db: AsyncDatabase[Doc], password: str) -> dict[str, int]:
+async def seed(
+    db: AsyncDatabase[Doc], password: str, admin_password: str | None = None
+) -> dict[str, int]:
     from bson import ObjectId
 
     now = datetime.now(UTC)
     today = now.date()
-    users = await ensure_base(db, password)
+    users = await ensure_base(db, password, admin_password)
     farmer, op = users["farmer"], users["storage_operator"]
     farmer2 = await upsert_user(db, SECOND_FARMER, await hash_password(password), now)
 

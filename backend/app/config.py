@@ -36,6 +36,7 @@ class Settings(BaseSettings):
 
     data_gov_in_api_key: SecretStr | None = None
     seed_demo_password: SecretStr | None = None
+    seed_demo_admin_password: SecretStr | None = None
     http_timeout_s: float = 20.0
 
     frontend_dir: Path = REPO_ROOT / "frontend"

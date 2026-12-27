@@ -7,7 +7,7 @@ import httpx
 import pytest
 
 from backend.app.core.errors import AppError
-from backend.app.integrations import open_meteo
+from backend.app.integrations import met_norway, open_meteo
 from backend.app.modules.weather import engine, service
 from backend.tests.conftest import UserFactory
 
@@ -189,3 +189,46 @@ async def test_weather_access_rules(make_user: UserFactory) -> None:
     g = await farmer.get("/api/v1/advisories/guidance/potato/late_blight")
     assert g.json()["data"]["entry"]["crop"] == "potato"
     assert (await farmer.get("/api/v1/advisories/guidance/potato/..%2F")).status_code == 404
+
+
+@pytest.mark.usefixtures("test_db")
+async def test_weather_fallback_keeps_source_and_unknown_rain(
+    make_user: UserFactory, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    async def failed(*args: Any, **kwargs: Any) -> dict[str, Any]:
+        raise open_meteo.WeatherUnavailable("upstream failed")
+
+    async def alternate(*args: Any, **kwargs: Any) -> dict[str, Any]:
+        return met_norway.normalize(
+            {
+                "properties": {
+                    "timeseries": [
+                        {
+                            "time": "2026-11-14T00:00:00Z",
+                            "data": {
+                                "instant": {
+                                    "details": {"air_temperature": 21, "relative_humidity": 80}
+                                }
+                            },
+                        }
+                    ]
+                }
+            },
+            datetime.now(service.IST),
+            None,
+        )
+
+    monkeypatch.setattr(open_meteo, "fetch_forecast", failed)
+    monkeypatch.setattr(met_norway, "fetch_forecast", alternate)
+    farmer, _ = await make_user("farmer")
+    params = {"lat": 22.9, "lng": 88.39}
+    first = await farmer.get("/api/v1/weather", params=params)
+    assert first.status_code == 200, first.text
+    data = first.json()["data"]
+    assert data["source"] == met_norway.SOURCE
+    assert data["daily"][0]["precipitation_mm"] is None
+    assert data["cached"] is False
+    second = await farmer.get("/api/v1/weather", params=params)
+    assert second.json()["data"]["cached"] is True
+    advisory = await farmer.get("/api/v1/advisories", params=params)
+    assert advisory.json()["meta"]["source"] == met_norway.SOURCE

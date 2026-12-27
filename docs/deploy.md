@@ -19,13 +19,13 @@ This stores the files in GridFS and writes `ai/model_cards/plantvillage-mobilene
 
 ## 3. Production data
 
-The mandi price snapshot loads during startup. To load fictional demo data, use a private `SEED_DEMO_PASSWORD` and set the target database explicitly:
+The mandi price snapshot loads during startup. To load fictional demo data, set `SEED_DEMO_PASSWORD`, a separate private `SEED_DEMO_ADMIN_PASSWORD` of at least 16 characters, and the target database explicitly:
 
 ```bash
-MONGODB_DB=irminsul_s4tech_prod uv run python -I scripts/seed.py
+ENVIRONMENT=production MONGODB_DB=irminsul_s4tech_prod uv run python -I scripts/seed.py
 ```
 
-The password is only needed where the seed runs. Use a disposable database such as `irminsul_test` for the integration suite, which drops its test database after the run.
+The passwords are only needed where the seed runs. The seed adds the regional marketplace across eight districts and refreshes up to 24 hours of labelled simulated FreshTrack readings. Re-running the seed refreshes those readings using the existing demo records. Use a disposable database such as `irminsul_test` for the integration suite, which drops its test database after the run.
 
 ## 4. Render
 

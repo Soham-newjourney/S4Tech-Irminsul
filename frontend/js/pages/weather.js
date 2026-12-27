@@ -9,6 +9,11 @@ import { guidanceCard } from "./guidance-ui.js";
 const me = await mountShell({ role: "farmer" });
 const root = document.getElementById("root");
 const TONE = { critical: "danger", warning: "warn", info: "info" };
+let forecastRequest;
+
+function measurement(value, unit) {
+  return value == null ? "—" : `${fmtNum(value, 1)} ${unit}`;
+}
 
 function forecastCard(w) {
   return el(
@@ -37,7 +42,7 @@ function forecastCard(w) {
           "tbody",
           {},
           w.daily.map((d) =>
-            el("tr", {}, el("td", { text: fmtDate(d.date) }), el("td", { class: "num", text: `${fmtNum(d.precipitation_mm ?? 0, 1)} mm` }), el("td", { class: "num", text: `${fmtNum(d.temp_max_c, 1)} °C` }), el("td", { class: "num", text: `${fmtNum(d.temp_min_c, 1)} °C` })),
+            el("tr", {}, el("td", { text: fmtDate(d.date) }), el("td", { class: "num", text: measurement(d.precipitation_mm, "mm") }), el("td", { class: "num", text: measurement(d.temp_max_c, "°C") }), el("td", { class: "num", text: measurement(d.temp_min_c, "°C") })),
           ),
         ),
       ),
@@ -81,23 +86,44 @@ async function advisoryCard(a) {
 }
 
 async function show(host, farmId) {
+  forecastRequest?.abort();
+  forecastRequest = new AbortController();
+  const { signal } = forecastRequest;
+  const advisoryHost = el("div", { class: "stack" });
   host.replaceChildren(loadingState(t("common.loading")));
   try {
-    const [w, adv] = await Promise.all([api(`/weather?farm_id=${farmId}`), api(`/advisories?farm_id=${farmId}&crops=potato,tomato`)]);
-    const cards = await Promise.all(adv.data.map(advisoryCard));
+    const w = await api(`/weather?farm_id=${farmId}`, { signal });
     host.replaceChildren(
       forecastCard(w.data),
       el("h2", { text: t("advisory.title") }),
       el("p", { class: "hint", text: t("advisory.disclaimer") }),
+      advisoryHost,
+    );
+  } catch (err) {
+    if (!signal.aborted) host.replaceChildren(errorState(errorMessage(err), () => show(host, farmId), t("common.retry")));
+    return;
+  }
+  advisoryHost.replaceChildren(loadingState(t("common.loading")));
+  try {
+    const adv = await api(`/advisories?farm_id=${farmId}&crops=potato,tomato`, { signal });
+    const cards = await Promise.all(adv.data.map(advisoryCard));
+    if (!signal.aborted) advisoryHost.replaceChildren(
       cards.length ? el("ul", { class: "item-list" }, cards) : el("div", { class: "state", text: t("advisory.none") }),
     );
   } catch (err) {
-    host.replaceChildren(errorState(errorMessage(err), () => show(host, farmId), t("common.retry")));
+    if (!signal.aborted) advisoryHost.replaceChildren(errorState(errorMessage(err), () => show(host, farmId), t("common.retry")));
   }
 }
 
 async function render() {
-  const farms = await api("/farms").then((r) => r.data).catch(() => []);
+  forecastRequest?.abort();
+  let farms;
+  try {
+    farms = (await api("/farms")).data;
+  } catch (err) {
+    root.replaceChildren(el("h1", { text: t("weather.title") }), errorState(errorMessage(err), render, t("common.retry")));
+    return;
+  }
   if (!farms.length) {
     root.replaceChildren(el("h1", { text: t("weather.title") }), el("div", { class: "alert alert--info" }, t("sell.need_farm"), " ", el("a", { href: "/farmer/farms.html", text: t("nav.farms") })));
     return;

@@ -24,7 +24,7 @@ async def fetch_forecast(
     lat: float,
     lng: float,
     *,
-    days: int = 3,
+    days: int = 7,
     client: httpx.AsyncClient | None = None,
     timeout_s: float = 20,
 ) -> dict[str, Any]:
@@ -37,7 +37,7 @@ async def fetch_forecast(
         "forecast_days": days,
     }
     owns = client is None
-    c = client or httpx.AsyncClient(timeout=timeout_s)
+    c = client or httpx.AsyncClient(timeout=timeout_s, headers={"User-Agent": "Irminsul/1.0"})
     try:
         r = await c.get(FORECAST_URL, params=params)
         r.raise_for_status()

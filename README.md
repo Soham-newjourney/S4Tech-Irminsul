@@ -54,7 +54,7 @@ Then open <http://127.0.0.1:8000>. The API health check is `/api/v1/health`. Ins
 
 ## Sample credentials
 
-`scripts/seed.py` creates these accounts. For a disposable local demo, set `SEED_DEMO_PASSWORD=pass@123` in your `.env` before running the seed. Every seeded account uses that value, including the demo admin. Use a private password if you seed a shared or hosted database.
+`scripts/seed.py` creates these accounts. Use `pass@123` for the farmer, distributor and storage-operator accounts on the [hosted practice site](https://irminsul-s4tech.onrender.com/). For a local demo, set `SEED_DEMO_PASSWORD=pass@123` before seeding. Hosted admins require a separate private `SEED_DEMO_ADMIN_PASSWORD`.
 
 | Email | Role | Worth a look |
 |---|---|---|
@@ -107,7 +107,7 @@ Database integration tests use the disposable database named by `MONGODB_TEST_DB
 We've tried hard not to dress anything up:
 
 - **Mandi prices** are real AGMARKNET data from a dated snapshot. The newest prices are from 20 April 2026, because the live data.gov.in API was down when this was built. The date appears next to every price.
-- **Weather** is a live Open-Meteo forecast. Road distances come from the public OSRM server, falling back to a labelled estimate.
+- **Weather** uses live Open-Meteo forecasts, with MET Norway as a fallback. The forecast shows its source and cache status. Road distances come from OSRM, with a labelled estimate when routing is unavailable.
 - **Storage readings** in the demo come from a simulator and are labelled "Simulated". The safe bands are quoted from the NHB standards. The alert timings (30 and 120 minutes) are our own assumptions, and the cards say so.
 - **Flood areas** are drawn for demonstration. They are not forecasts or hazard maps.
 - **Crop screening** was trained on lab photos and is unreliable on field photos. That's why it says "not sure" so often, and why it never claims to diagnose anything.

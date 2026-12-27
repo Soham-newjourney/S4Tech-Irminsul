@@ -35,7 +35,7 @@ async def upsert_user(db, acc: dict, password_hash: str, now: datetime) -> Doc:
     org_id = None
     if acc["org"]:
         org = await db.organizations.find_one_and_update(
-            {"name": acc["org"], "kind": acc["role"]},
+            {"name": acc["org"], "kind": acc["role"], "is_demo": True},
             {
                 "$set": {"status": "active", "updated_at": now, "is_demo": True},
                 "$setOnInsert": {
@@ -50,7 +50,7 @@ async def upsert_user(db, acc: dict, password_hash: str, now: datetime) -> Doc:
         )
         org_id = org["_id"]
     user = await db.users.find_one_and_update(
-        {"email": acc["email"]},
+        {"email": acc["email"], "is_demo": True},
         {
             "$set": {
                 "name": acc["name"],
@@ -81,12 +81,18 @@ async def upsert_user(db, acc: dict, password_hash: str, now: datetime) -> Doc:
     return user
 
 
-async def ensure_base(db: AsyncDatabase[Doc], password: str) -> dict[str, Doc]:
+async def ensure_base(
+    db: AsyncDatabase[Doc], password: str, admin_password: str | None = None
+) -> dict[str, Doc]:
     """Demo accounts + one farm + two cold stores (inside / outside the Hooghly scenario)."""
     await ensure_indexes(db)
     now = datetime.now(UTC)
     pw_hash = await hash_password(password)
-    users = {a["role"]: await upsert_user(db, a, pw_hash, now) for a in ACCOUNTS}
+    admin_hash = await hash_password(admin_password) if admin_password is not None else pw_hash
+    users = {
+        a["role"]: await upsert_user(db, a, admin_hash if a["role"] == "admin" else pw_hash, now)
+        for a in ACCOUNTS
+    }
     farmer = users["farmer"]
     await db.farms.update_one(
         {"farmer_id": farmer["_id"], "name": "North plot (demo)"},
