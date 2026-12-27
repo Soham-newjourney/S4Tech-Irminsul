@@ -13,15 +13,42 @@
   <link rel="stylesheet" href="/css/components.css">
   <title>Irminsul</title>
   <link rel="stylesheet" href="/css/polished.css?v=4">
+  <link rel="stylesheet" href="/css/dashboard.css">
 </head>
 <body data-role="storage_operator">
   <header id="app-header"></header>
-  <main id="app-main" class="container stack">
-    <h1 id="welcome"></h1>
-    <section class="card stack" aria-labelledby="acct-h">
-      <h2 id="acct-h" data-i18n="home.account"></h2>
-      <dl class="dl" id="account"></dl>
+  <main id="app-main" class="container dashboard-page">
+    <section class="dashboard-hero">
+      <div class="dashboard-hero__copy">
+        <h1 id="welcome"></h1>
+        <a class="dashboard-scroll" href="#workspace"><span data-i18n="home.quickTitle"></span><span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="dashboard-hero__art" aria-hidden="true">
+        <span class="art-orbit art-orbit--one"></span>
+        <span class="art-orbit art-orbit--two"></span>
+        <span class="art-leaf art-leaf--one"></span>
+        <span class="art-leaf art-leaf--two"></span>
+        <span class="art-leaf art-leaf--three"></span>
+        <span class="art-sun"></span>
+      </div>
     </section>
+
+    <div class="dashboard-content">
+      <section class="workspace-section" id="workspace" aria-labelledby="workspace-title">
+        <h2 id="workspace-title" class="workspace-heading" data-i18n="home.quickTitle"></h2>
+        <nav class="workspace-grid" id="workspace-links" aria-labelledby="workspace-title"></nav>
+      </section>
+      <article class="profile-card" aria-labelledby="acct-h">
+        <div class="profile-card__top">
+          <div class="profile-avatar" id="profile-avatar" aria-hidden="true">I</div>
+          <div class="profile-heading">
+            <h2 id="acct-h" data-i18n="home.account"></h2>
+          </div>
+          <span class="profile-status" id="profile-status"></span>
+        </div>
+        <dl class="profile-details dl" id="account"></dl>
+      </article>
+    </div>
   </main>
   <script type="module" src="/js/pages/home.js"></script>
 </body>

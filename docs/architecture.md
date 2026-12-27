@@ -95,7 +95,7 @@ A drill loads a scenario polygon from `data/flood_scenarios/`. A `$geoWithin` qu
 ```
 frontend/
   *.html, farmer/, distributor/, storage/, admin/   one HTML file per page
-  css/   tokens.css · base.css · components.css · scene.css · polished.css · trust.css
+  css/   tokens.css · base.css · components.css · scene.css · polished.css · trust.css · dashboard.css
   js/    api.js · auth.js · i18n.js · format.js
          ui/     shell, dom helpers, map, charts, notifications,
                  nature.js (generated meadow and fern artwork), tree3d.js (canvas 3D),

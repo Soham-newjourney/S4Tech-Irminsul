@@ -141,7 +141,8 @@
     "role": "Role",
     "org": "Organisation",
     "status": "Status",
-    "email": "Email"
+    "email": "Email",
+    "quickTitle": "Your workspace"
   },
   "pending": {
     "title": "Account awaiting approval",

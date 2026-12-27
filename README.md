@@ -54,7 +54,7 @@ Then open <http://127.0.0.1:8000>. The API health check is `/api/v1/health`. Ins
 
 ## Sample credentials
 
-`scripts/seed.py` creates these accounts. They all share one password: **the value of `SEED_DEMO_PASSWORD` in your `.env`**. The seed never hard-codes or prints it. If you're looking at a hosted demo, its password is shared separately.
+`scripts/seed.py` creates these accounts. For a disposable local demo, set `SEED_DEMO_PASSWORD=pass@123` in your `.env` before running the seed. Every seeded account uses that value, including the demo admin. Use a private password if you seed a shared or hosted database.
 
 | Email | Role | Worth a look |
 |---|---|---|

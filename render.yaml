@@ -4,11 +4,11 @@
 services:
   - type: web
     runtime: python
-    name: irminsul
+    name: irminsul-s4tech
     plan: free
     region: singapore # closest Render region to West Bengal
     # Python is pinned by .python-version (3.12); uv is used because uv.lock is present.
-    buildCommand: uv sync --frozen --no-dev && uv run --no-sync python -I scripts/model/download.py
+    buildCommand: uv sync --locked --no-dev
     # Render terminates TLS at its proxy; uvicorn trusts its X-Forwarded-For (FORWARDED_ALLOW_IPS
     # below) so per-IP login limits see the real client IP (security review finding #5).
     startCommand: uv run --no-sync uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT --proxy-headers
@@ -22,14 +22,8 @@ services:
       - key: ENVIRONMENT
         value: production # Secure cookies + HSTS
       - key: MONGODB_DB
-        value: irminsul_prod # separate from the local dev database
+        value: irminsul_s4tech_prod
       - key: JWT_SECRET
         generateValue: true
       - key: MONGODB_URI
         sync: false
-      - key: DATA_GOV_IN_API_KEY
-        sync: false
-      - key: SEED_DEMO_PASSWORD
-        sync: false
-      - key: PUBLIC_BASE_URL
-        sync: false # e.g. https://irminsul.onrender.com — used in QR codes

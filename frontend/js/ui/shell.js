@@ -39,6 +39,10 @@ const NAV = {
 
 const LANG_LABEL = { en: "English", bn: "বাংলা", hi: "हिन्दी" };
 
+export function roleTools(role) {
+  return (NAV[role] ?? []).filter(({ href }) => href !== HOME[role]);
+}
+
 function connIndicator() {
   const node = el("span", { class: "conn", "aria-live": "polite" });
   const update = () => {

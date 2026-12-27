@@ -11,6 +11,8 @@ Irminsul has four kinds of users and one public page. This guide walks through e
 
 Every page works in English, Bengali and Hindi. The language switch is in the header, and logged-in users keep their choice across devices.
 
+Farmers, distributors and storage operators can open their tools from the **Your workspace** section on their home page. Account details are beside the shortcuts on desktop and below them on phones.
+
 ![Landing page in Bengali](screenshots/landing-bengali.jpg)
 
 ## Farmers
